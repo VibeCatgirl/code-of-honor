@@ -1,0 +1,371 @@
+/* Правила и позиция — публичный документ.
+   Чёрный фон, белый текст, полный адаптив. */
+
+:root {
+  --bg: #060606;
+  --fg: #efefed;
+  --muted: #a3a3a1;
+  --dim: #868684;
+  --line: rgba(255, 255, 255, 0.13);
+  --line-soft: rgba(255, 255, 255, 0.07);
+  --line-strong: rgba(255, 255, 255, 0.42);
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  --doc-width: 820px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.75;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, p, dl, dd, blockquote {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--fg);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--doc-width), 100% - clamp(2.4rem, 8vw, 6rem));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 100;
+  padding: 0.6rem 1rem;
+  background: var(--fg);
+  color: var(--bg);
+  font-size: 0.85rem;
+  transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Шапка документа ---------- */
+
+.page {
+  padding: clamp(2.6rem, 8vw, 5.5rem) 0 clamp(3rem, 8vw, 5.5rem);
+}
+
+.doc-head {
+  padding-bottom: clamp(2rem, 4vw, 2.8rem);
+  border-bottom: 1px solid var(--line);
+}
+
+.doc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.doc-kicker::before {
+  content: "";
+  width: 2rem;
+  height: 1px;
+  background: var(--line-strong);
+}
+
+.doc-head h1 {
+  margin: 0.55rem 0 0.5rem;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 7.5vw, 4.5rem);
+  line-height: 0.98;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
+}
+
+.doc-subtitle {
+  max-width: 52ch;
+  font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+  color: var(--muted);
+}
+
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.4rem clamp(2rem, 5vw, 3.6rem);
+  margin-top: clamp(1.6rem, 4vw, 2.2rem);
+  padding-top: clamp(1.2rem, 3vw, 1.6rem);
+  border-top: 1px solid var(--line);
+}
+
+.meta-item dt {
+  margin-bottom: 0.3rem;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.meta-item dd {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--fg);
+  flex: none;
+}
+
+.doc-note {
+  max-width: 68ch;
+  margin-top: clamp(1.6rem, 4vw, 2.2rem);
+  padding-left: 1rem;
+  border-left: 1px solid var(--line-strong);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+/* ---------- Разделы и пункты ---------- */
+
+.doc-body {
+  padding-top: clamp(2.2rem, 5vw, 3.4rem);
+}
+
+.doc-section {
+  margin-bottom: clamp(2.6rem, 6vw, 4rem);
+  scroll-margin-top: 24px;
+}
+
+.doc-section:last-child {
+  margin-bottom: 0;
+}
+
+.doc-section h2,
+.doc-history h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: clamp(1rem, 2.5vw, 1.4rem);
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.3rem, 3.2vw, 1.55rem);
+  letter-spacing: 0.01em;
+}
+
+.doc-history {
+  margin-top: clamp(2.6rem, 6vw, 4rem);
+}
+
+.doc-license {
+  margin-top: 1.4rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+.sec-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+}
+
+.clauses {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.clause {
+  display: grid;
+  grid-template-columns: 2.9rem 1fr;
+  align-items: start;
+  color: #dcdcda;
+  scroll-margin-top: 24px;
+}
+
+.clause-num {
+  padding-top: 0.18em;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  user-select: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.clause-num:hover,
+.clause-num:focus-visible,
+.clause-num.is-copied {
+  color: var(--fg);
+}
+
+.clause strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+.subclauses {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.55rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
+.subclauses li {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  gap: 0.2rem;
+}
+
+.sub-num {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--dim);
+  padding-top: 0.16em;
+}
+
+/* ---------- Определения ---------- */
+
+.def-list {
+  margin-top: 1.2rem;
+  border-top: 1px solid var(--line);
+}
+
+.def-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 1.4rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.def-row dt {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--fg);
+}
+
+.def-row dd {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* ---------- Мобильные ---------- */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .wrap {
+    width: calc(100% - 2.4rem);
+  }
+
+  .page {
+    padding-top: 2.2rem;
+    padding-bottom: 2.6rem;
+  }
+
+  .doc-head h1 {
+    font-size: clamp(2.15rem, 12vw, 3rem);
+    line-height: 1.02;
+  }
+
+  .doc-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.1rem 1.5rem;
+  }
+
+  .clause {
+    grid-template-columns: 2.5rem 1fr;
+  }
+
+  .clause-num {
+    font-size: 0.68rem;
+  }
+
+  .def-row {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+    padding: 0.75rem 0;
+  }
+}
+
+@media (max-width: 380px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+}
+
+/* ---------- Настройки движения ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
